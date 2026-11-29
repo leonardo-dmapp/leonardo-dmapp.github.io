@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kết nối Zalo OA – Duyên Mai</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7f6;color:#1d2b2a}
+.box{max-width:640px;margin:40px auto;background:#fff;border:1px solid #dfe6e4;border-radius:12px;padding:24px}
+h1{font-size:20px;color:#1F4E4A;margin:0 0 12px}
+textarea{width:100%;box-sizing:border-box;height:110px;font-size:13px;padding:8px;border:1px solid #cfd8d6;border-radius:8px}
+button{margin-top:10px;background:#1F4E4A;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer}
+.s{color:#5d6b69;font-size:13px;line-height:1.6}.err{color:#c62828}
+</style></head><body><div class="box">
+<h1>Kết nối Zalo OA – Duyên Mai</h1>
+<div id="out" class="s">Đang đọc mã cấp quyền…</div>
+</div>
+<script>
+// Để trống = an toàn nhất (không lộ link web app). Nếu muốn tự chuyển về web, dán link /exec vào giữa hai dấu nháy.
+var EXEC = "";
+(function () {
+  var o = document.getElementById("out"), q = location.search;
+  if (!/[?&]code=/.test(q)) { o.innerHTML = '<span class="err">Trang này không có mã cấp quyền. Hãy bắt đầu từ web Duyên Mai → tab Content → ⚙ Kết nối Zalo OA → “Mở trang cấp quyền Zalo”.</span>'; return; }
+  if (EXEC) { o.textContent = "Đang chuyển về web Duyên Mai…"; location.replace(EXEC + q); return; }
+  o.innerHTML = '<p>Zalo đã cấp quyền. Copy toàn bộ nội dung dưới đây, quay lại tab web Duyên Mai → ô <b>“(Chỉ khi cần) dán địa chỉ trang sau khi cấp quyền”</b> → <b>Hoàn tất</b>. Mã chỉ dùng được 1 lần trong khoảng 10 phút.</p>';
+  var t = document.createElement("textarea"); t.readOnly = true; t.value = location.href; o.appendChild(t);
+  var b = document.createElement("button"); b.textContent = "📋 Copy"; o.appendChild(b);
+  b.onclick = function () { t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand("copy"); } b.textContent = "✓ Đã copy"; };
+})();
+</script></body></html>
